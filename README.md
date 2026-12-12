@@ -1,6 +1,6 @@
 # workflows
 
-Shared GitHub Actions workflows and release scripts for Stark repositories.
+Shared GitHub Actions workflows for Stark projects.
 
 This repository has no release tags; callers pin reusable workflows to a commit SHA.
 
