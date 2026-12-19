@@ -49,6 +49,20 @@ jobs:
       HOMEBREW_TAP_APP_PRIVATE_KEY: ${{ secrets.HOMEBREW_TAP_APP_PRIVATE_KEY }}
 ```
 
+### Build and deploy Hugo site
+
+[.github/workflows/hugo.yml](.github/workflows/hugo.yml) installs the extended Hugo version pinned in `mise.toml`, builds the site, and deploys `./public` to GitHub Pages.
+
+```yaml
+jobs:
+  site:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: starkwm/workflows/.github/workflows/hugo.yml@<commit-sha>
+```
+
 ## Scripts
 
 - [build-release-bottle.sh](scripts/build-release-bottle.sh): builds and pours the release bottle and generates the updated formula.
