@@ -1,8 +1,8 @@
 # workflows
 
-Shared GitHub Actions workflows for Stark projects.
+Shared GitHub Actions workflows and actions for Stark projects.
 
-This repository has no release tags; callers pin reusable workflows to a commit SHA.
+This repository has no release tags; callers pin reusable workflows and actions to a commit SHA.
 
 ## Workflows
 
@@ -61,6 +61,19 @@ jobs:
       pages: write
       id-token: write
     uses: starkwm/workflows/.github/workflows/hugo.yml@<commit-sha>
+```
+
+## Actions
+
+### Set up Blood
+
+[.github/actions/setup-blood](.github/actions/setup-blood/action.yml) installs the pinned [Blood](https://blood-lang.org/) toolchain and adds `blood` to `PATH`. Callers check out their own code and run their own checks.
+
+```yaml
+steps:
+  - uses: actions/checkout@v6
+  - uses: starkwm/workflows/.github/actions/setup-blood@<commit-sha>
+  - run: blood test
 ```
 
 ## Scripts

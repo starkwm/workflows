@@ -1,0 +1,16 @@
+name: Set up Blood
+description: Installs the pinned Blood toolchain and adds it to PATH
+
+runs:
+  using: composite
+  steps:
+    - name: Install Blood
+      shell: bash
+      env:
+        BLOOD_VERSION: 0.0.19
+        # The v0.0.19 tag.
+        BLOOD_COMMIT: 2d107f137191b2c89b36998034017627a48fbf34
+      run: |
+        curl -fsSL -o "$RUNNER_TEMP/install-blood.sh" "https://raw.githubusercontent.com/anomalyco/blood/$BLOOD_COMMIT/tools/install/install.sh"
+        sh "$RUNNER_TEMP/install-blood.sh" --version "$BLOOD_VERSION"
+        echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
