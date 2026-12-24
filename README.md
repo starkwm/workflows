@@ -67,12 +67,18 @@ jobs:
 
 ### Set up Blood
 
-[.github/actions/setup-blood](.github/actions/setup-blood/action.yml) installs the pinned [Blood](https://blood-lang.org/) toolchain and adds `blood` to `PATH`. Callers check out their own code and run their own checks.
+[.github/actions/setup-blood](.github/actions/setup-blood/action.yml) installs a [Blood](https://blood-lang.org/) toolchain and adds `blood` to `PATH`. Callers check out their own code and run their own checks.
+
+Inputs:
+
+- `version` (optional): Blood version to install, as `X.Y.Z` or `latest`; defaults to `0.0.19`.
 
 ```yaml
 steps:
   - uses: actions/checkout@v6
   - uses: starkwm/workflows/.github/actions/setup-blood@<commit-sha>
+    with:
+      version: 0.0.22
   - run: blood test
 ```
 
