@@ -71,7 +71,7 @@ jobs:
 
 Inputs:
 
-- `version` (optional): Blood version to install, as `X.Y.Z` or `latest`; defaults to `0.0.19`.
+- `version` (optional): Blood version to install, as `X.Y.Z` or `latest`; defaults to `0.0.22`.
 
 ```yaml
 steps:

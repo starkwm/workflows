@@ -4,7 +4,7 @@ description: Installs a Blood toolchain and adds it to PATH
 inputs:
   version:
     description: Blood version to install (X.Y.Z or "latest")
-    default: 0.0.19
+    default: 0.0.22
 
 runs:
   using: composite
@@ -13,8 +13,8 @@ runs:
       shell: bash
       env:
         BLOOD_VERSION: ${{ inputs.version }}
-        # The installer is pinned to the v0.0.19 tag, whichever version it installs.
-        INSTALLER_COMMIT: 2d107f137191b2c89b36998034017627a48fbf34
+        # The installer is pinned to the v0.0.22 tag, whichever version it installs.
+        INSTALLER_COMMIT: 0d07ddcf89721ce27cff19f8a346029fc0f28937
       run: |
         curl -fsSL -o "$RUNNER_TEMP/install-blood.sh" "https://raw.githubusercontent.com/anomalyco/blood/$INSTALLER_COMMIT/tools/install/install.sh"
         sh "$RUNNER_TEMP/install-blood.sh" --version "$BLOOD_VERSION"
